@@ -1,0 +1,16 @@
+services:
+  app:
+    build: 
+      context: .
+      dockerfile:  Dockerfile.multi
+    ports:
+      - "4040:4040"
+    environment:
+      PORT: "4040"
+      DATA_DIR: /data
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:
